@@ -17,23 +17,27 @@
 
     #game-wrap { max-width: 720px; margin: 0 auto; }
 
-    #header { text-align: center; margin-bottom: 1.5rem; }
+    #header { text-align: center; margin-bottom: 1.25rem; }
     #header h1 { font-size: 22px; font-weight: 500; letter-spacing: 0.04em; color: #e8c8ff; }
     #header p { font-size: 13px; color: #9b6bb5; margin-top: 6px; }
 
-    #stats {
-      display: flex; justify-content: center; gap: 32px;
-      margin-bottom: 1.5rem;
+    #level-select { display: flex; justify-content: center; gap: 10px; margin-bottom: 1.25rem; }
+    .lvl-btn {
+      font-size: 12px; padding: 5px 16px;
+      border-radius: 20px;
+      border: 1px solid #4a2060;
+      background: transparent; color: #9b6bb5;
+      cursor: pointer; transition: all 0.2s;
     }
+    .lvl-btn:hover { background: #1a0a1e; color: #e8c8ff; }
+    .lvl-btn.active { background: #4a2060; color: #e8c8ff; border-color: #6b3fa0; }
+
+    #stats { display: flex; justify-content: center; gap: 32px; margin-bottom: 1.5rem; }
     .stat { text-align: center; }
     .stat-val { font-size: 24px; font-weight: 400; color: #e8c8ff; }
     .stat-lbl { font-size: 11px; color: #9b6bb5; margin-top: 2px; text-transform: uppercase; letter-spacing: 0.06em; }
 
-    #grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 10px;
-    }
+    #grid { display: grid; gap: 10px; }
 
     .card { aspect-ratio: 2/3; cursor: pointer; perspective: 700px; }
     .card-inner {
@@ -52,10 +56,7 @@
       display: flex; align-items: center; justify-content: center; flex-direction: column;
     }
 
-    .card-front {
-      background: #1a0a1e;
-      border: 1px solid #4a2060;
-    }
+    .card-front { background: #1a0a1e; border: 1px solid #4a2060; }
     .card-front .moon { font-size: 24px; }
 
     .card-back {
@@ -65,31 +66,15 @@
       padding: 10px;
     }
     .card-back .deco { font-size: 16px; margin-bottom: 6px; }
-    .card-back .title {
-      font-size: 10px; font-weight: 600;
-      color: #3a1050; text-align: center; line-height: 1.4;
-    }
-    .card-back .author {
-      font-size: 8.5px; color: #7a3fa0;
-      margin-top: 5px; text-align: center;
-    }
+    .card-back .title { font-size: 10px; font-weight: 600; color: #3a1050; text-align: center; line-height: 1.4; }
+    .card-back .author { font-size: 8.5px; color: #7a3fa0; margin-top: 5px; text-align: center; }
 
-    .card.matched .card-back {
-      background: #f5eaff;
-      border-color: #9b6bb5;
-    }
+    .card.matched .card-back { background: #f5eaff; border-color: #9b6bb5; }
 
-    #message {
-      text-align: center; font-size: 15px;
-      color: #9b6bb5; min-height: 24px;
-      margin: 1.25rem 0 0.5rem;
-    }
+    #message { text-align: center; font-size: 15px; color: #9b6bb5; min-height: 24px; margin: 1.25rem 0 0.5rem; }
     #message.win { color: #c084e8; font-weight: 500; font-size: 17px; }
 
-    #controls {
-      display: flex; justify-content: center;
-      gap: 12px; margin-top: 1rem; flex-wrap: wrap;
-    }
+    #controls { display: flex; justify-content: center; gap: 12px; margin-top: 1rem; flex-wrap: wrap; }
     #controls button {
       font-size: 13px; padding: 7px 20px;
       border-radius: 6px;
@@ -99,37 +84,15 @@
     }
     #controls button:hover { background: #1a0a1e; }
 
-    #books-list {
-      display: none;
-      margin-top: 1.5rem;
-      border-top: 1px solid #2a1040;
-      padding-top: 1rem;
-    }
-    #books-list h3 {
-      font-size: 13px; font-weight: 500;
-      color: #9b6bb5; margin-bottom: 10px;
-      text-align: center; text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-    .book-row {
-      display: flex; align-items: center;
-      justify-content: space-between;
-      padding: 7px 0;
-      border-bottom: 1px solid #1a0a2a;
-      font-size: 13px;
-    }
+    #books-list { display: none; margin-top: 1.5rem; border-top: 1px solid #2a1040; padding-top: 1rem; }
+    #books-list h3 { font-size: 13px; font-weight: 500; color: #9b6bb5; margin-bottom: 10px; text-align: center; text-transform: uppercase; letter-spacing: 0.06em; }
+    .book-row { display: flex; align-items: center; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #1a0a2a; font-size: 13px; }
     .book-row .book-title { font-weight: 500; color: #e8c8ff; }
     .book-row .book-author { color: #9b6bb5; margin-left: 6px; }
-    .book-row a {
-      color: #c084e8; text-decoration: none;
-      font-size: 12px; white-space: nowrap; margin-left: 12px;
-    }
+    .book-row a { color: #c084e8; text-decoration: none; font-size: 12px; white-space: nowrap; margin-left: 12px; }
     .book-row a:hover { text-decoration: underline; }
 
-    #footer {
-      text-align: center; margin-top: 2rem;
-      font-size: 11px; color: #4a2060;
-    }
+    #footer { text-align: center; margin-top: 2rem; font-size: 11px; color: #4a2060; }
     #footer a { color: #6b3fa0; text-decoration: none; }
     #footer a:hover { text-decoration: underline; }
   </style>
@@ -138,7 +101,13 @@
 <div id="game-wrap">
   <div id="header">
     <h1>🌙 Dark Romance Memory</h1>
-    <p>Match the pairs — 12 books, 24 cards</p>
+    <p>Match the pairs to win</p>
+  </div>
+
+  <div id="level-select">
+    <button class="lvl-btn" onclick="setLevel(6, this)">6 pairs — Easy</button>
+    <button class="lvl-btn" onclick="setLevel(9, this)">9 pairs — Medium</button>
+    <button class="lvl-btn active" onclick="setLevel(12, this)">12 pairs — Hard</button>
   </div>
 
   <div id="stats">
@@ -163,112 +132,127 @@
 </div>
 
 <script>
-  const BOOKS = [
-    { title: "Phantasma", author: "Kaylie Smith", deco: "👻", url: "https://www.goodreads.com/book/show/204593914-phantasma" },
-    { title: "Lights Out", author: "Navessa Allen", deco: "🌑", url: "https://www.goodreads.com/book/show/211200239-lights-out" },
-    { title: "Butcher & Blackbird", author: "Brynne Weaver", deco: "🗡️", url: "https://www.goodreads.com/book/show/196915235-butcher-blackbird" },
-    { title: "God of Malice", author: "Rina Kent", deco: "👁️", url: "https://www.goodreads.com/book/show/214298303-god-of-malice" },
-    { title: "The Ritual", author: "Shantel Tessier", deco: "🕯️", url: "https://www.goodreads.com/book/show/58941251-the-ritual" },
-    { title: "Hooked", author: "Emily McIntire", deco: "🪝", url: "https://www.goodreads.com/book/show/72256452-hooked" },
-    { title: "Does It Hurt?", author: "H.D. Carlton", deco: "🥀", url: "https://www.goodreads.com/book/show/60034351-does-it-hurt" },
-    { title: "Little Stranger", author: "Leigh Rivers", deco: "🖤", url: "https://www.goodreads.com/book/show/213798776-little-stranger" },
-    { title: "Her Soul to Take", author: "Harley Laroux", deco: "🕷️", url: "https://www.goodreads.com/book/show/57091457-her-soul-to-take" },
-    { title: "The Never King", author: "Nikki St. Crowe", deco: "👑", url: "https://www.goodreads.com/book/show/59918505-the-never-king" },
-    { title: "Once You're Mine", author: "Morgan Bridges", deco: "🌹", url: "https://www.goodreads.com/book/show/199244880-once-you-re-mine" },
-    { title: "Punk 57", author: "Penelope Douglas", deco: "⚡", url: "https://www.goodreads.com/book/show/41021967-punk-57" }
-  ];
+const ALL_BOOKS = [
+  { title: "Phantasma", author: "Kaylie Smith", deco: "👻", url: "https://www.goodreads.com/book/show/204593914-phantasma" },
+  { title: "Lights Out", author: "Navessa Allen", deco: "🌑", url: "https://www.goodreads.com/book/show/211200239-lights-out" },
+  { title: "Butcher & Blackbird", author: "Brynne Weaver", deco: "🗡️", url: "https://www.goodreads.com/book/show/196915235-butcher-blackbird" },
+  { title: "God of Malice", author: "Rina Kent", deco: "👁️", url: "https://www.goodreads.com/book/show/214298303-god-of-malice" },
+  { title: "The Ritual", author: "Shantel Tessier", deco: "🕯️", url: "https://www.goodreads.com/book/show/58941251-the-ritual" },
+  { title: "Hooked", author: "Emily McIntire", deco: "🪝", url: "https://www.goodreads.com/book/show/72256452-hooked" },
+  { title: "Does It Hurt?", author: "H.D. Carlton", deco: "🥀", url: "https://www.goodreads.com/book/show/60034351-does-it-hurt" },
+  { title: "Little Stranger", author: "Leigh Rivers", deco: "🖤", url: "https://www.goodreads.com/book/show/213798776-little-stranger" },
+  { title: "Her Soul to Take", author: "Harley Laroux", deco: "🕷️", url: "https://www.goodreads.com/book/show/57091457-her-soul-to-take" },
+  { title: "The Never King", author: "Nikki St. Crowe", deco: "👑", url: "https://www.goodreads.com/book/show/59918505-the-never-king" },
+  { title: "Once You're Mine", author: "Morgan Bridges", deco: "🌹", url: "https://www.goodreads.com/book/show/199244880-once-you-re-mine" },
+  { title: "Punk 57", author: "Penelope Douglas", deco: "⚡", url: "https://www.goodreads.com/book/show/41021967-punk-57" }
+];
 
-  let cards = [], flipped = [], moves = 0, pairs = 0, timer = null, seconds = 0, locked = false, started = false;
+const GRID_COLS = { 6: 4, 9: 6, 12: 6 };
 
-  function shuffle(arr) {
-    const a = [...arr];
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
+let currentLevel = 12, cards = [], flipped = [], moves = 0, pairs = 0;
+let timer = null, seconds = 0, locked = false, started = false, activeBooks = [];
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
   }
+  return a;
+}
 
-  function initGame() {
-    clearInterval(timer);
-    flipped = []; moves = 0; pairs = 0; seconds = 0; locked = false; started = false;
-    document.getElementById('moves-val').textContent = '0';
-    document.getElementById('pairs-val').textContent = '0';
-    document.getElementById('timer-val').textContent = '0:00';
-    const msg = document.getElementById('message');
-    msg.textContent = ''; msg.className = '';
-
-    cards = shuffle([...BOOKS, ...BOOKS].map((b, i) => ({ ...b, id: i })));
-    const grid = document.getElementById('grid');
-    grid.innerHTML = '';
-    cards.forEach((book, idx) => {
-      const el = document.createElement('div');
-      el.className = 'card';
-      el.innerHTML = `<div class="card-inner"><div class="card-front"><span class="moon">🌙</span></div><div class="card-back"><div class="deco">${book.deco}</div><div class="title">${book.title}</div><div class="author">${book.author}</div></div></div>`;
-      el.addEventListener('click', () => flipCard(el, idx));
-      grid.appendChild(el);
-    });
-    buildBookList();
-  }
-
-  function startTimer() {
-    timer = setInterval(() => {
-      seconds++;
-      const m = Math.floor(seconds / 60), s = seconds % 60;
-      document.getElementById('timer-val').textContent = m + ':' + String(s).padStart(2, '0');
-    }, 1000);
-  }
-
-  function flipCard(el, idx) {
-    if (locked || el.classList.contains('flipped') || el.classList.contains('matched')) return;
-    if (!started) { started = true; startTimer(); }
-    el.classList.add('flipped');
-    flipped.push({ el, idx });
-    if (flipped.length === 2) {
-      locked = true;
-      moves++;
-      document.getElementById('moves-val').textContent = moves;
-      const [a, b] = flipped;
-      if (cards[a.idx].title === cards[b.idx].title) {
-        a.el.classList.add('matched'); b.el.classList.add('matched');
-        pairs++;
-        document.getElementById('pairs-val').textContent = pairs;
-        flipped = []; locked = false;
-        if (pairs === 12) endGame();
-      } else {
-        setTimeout(() => {
-          a.el.classList.remove('flipped'); b.el.classList.remove('flipped');
-          flipped = []; locked = false;
-        }, 900);
-      }
-    }
-  }
-
-  function endGame() {
-    clearInterval(timer);
-    const m = Math.floor(seconds / 60), s = seconds % 60;
-    const msg = document.getElementById('message');
-    msg.textContent = `All 12 matched! ${moves} moves · ${m}:${String(s).padStart(2, '0')}`;
-    msg.className = 'win';
-  }
-
-  function toggleBooks() {
-    const bl = document.getElementById('books-list');
-    bl.style.display = bl.style.display === 'block' ? 'none' : 'block';
-  }
-
-  function buildBookList() {
-    const bl = document.getElementById('books-list');
-    bl.innerHTML = '<h3>Books in this game</h3>';
-    BOOKS.forEach(b => {
-      const row = document.createElement('div');
-      row.className = 'book-row';
-      row.innerHTML = `<div><span class="book-title">${b.title}</span><span class="book-author">— ${b.author}</span></div><a href="${b.url}" target="_blank">Goodreads ↗</a>`;
-      bl.appendChild(row);
-    });
-  }
-
+function setLevel(level, btn) {
+  currentLevel = level;
+  document.querySelectorAll('.lvl-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
   initGame();
+}
+
+function initGame() {
+  clearInterval(timer);
+  flipped = []; moves = 0; pairs = 0; seconds = 0; locked = false; started = false;
+  document.getElementById('moves-val').textContent = '0';
+  document.getElementById('pairs-val').textContent = '0';
+  document.getElementById('timer-val').textContent = '0:00';
+  const msg = document.getElementById('message');
+  msg.textContent = ''; msg.className = '';
+
+  activeBooks = shuffle(ALL_BOOKS).slice(0, currentLevel);
+  cards = shuffle([...activeBooks, ...activeBooks].map((b, i) => ({ ...b, id: i })));
+
+  const grid = document.getElementById('grid');
+  grid.style.gridTemplateColumns = `repeat(${GRID_COLS[currentLevel]}, 1fr)`;
+  grid.innerHTML = '';
+
+  cards.forEach((book, idx) => {
+    const el = document.createElement('div');
+    el.className = 'card';
+    el.innerHTML = `<div class="card-inner"><div class="card-front"><span class="moon">🌙</span></div><div class="card-back"><div class="deco">${book.deco}</div><div class="title">${book.title}</div><div class="author">${book.author}</div></div></div>`;
+    el.addEventListener('click', () => flipCard(el, idx));
+    grid.appendChild(el);
+  });
+
+  buildBookList();
+}
+
+function startTimer() {
+  timer = setInterval(() => {
+    seconds++;
+    const m = Math.floor(seconds / 60), s = seconds % 60;
+    document.getElementById('timer-val').textContent = m + ':' + String(s).padStart(2, '0');
+  }, 1000);
+}
+
+function flipCard(el, idx) {
+  if (locked || el.classList.contains('flipped') || el.classList.contains('matched')) return;
+  if (!started) { started = true; startTimer(); }
+  el.classList.add('flipped');
+  flipped.push({ el, idx });
+  if (flipped.length === 2) {
+    locked = true;
+    moves++;
+    document.getElementById('moves-val').textContent = moves;
+    const [a, b] = flipped;
+    if (cards[a.idx].title === cards[b.idx].title) {
+      a.el.classList.add('matched'); b.el.classList.add('matched');
+      pairs++;
+      document.getElementById('pairs-val').textContent = pairs;
+      flipped = []; locked = false;
+      if (pairs === currentLevel) endGame();
+    } else {
+      setTimeout(() => {
+        a.el.classList.remove('flipped'); b.el.classList.remove('flipped');
+        flipped = []; locked = false;
+      }, 900);
+    }
+  }
+}
+
+function endGame() {
+  clearInterval(timer);
+  const m = Math.floor(seconds / 60), s = seconds % 60;
+  const msg = document.getElementById('message');
+  msg.textContent = `All ${currentLevel} matched! ${moves} moves · ${m}:${String(s).padStart(2, '0')}`;
+  msg.className = 'win';
+}
+
+function toggleBooks() {
+  const bl = document.getElementById('books-list');
+  bl.style.display = bl.style.display === 'block' ? 'none' : 'block';
+}
+
+function buildBookList() {
+  const bl = document.getElementById('books-list');
+  bl.innerHTML = '<h3>Books in this game</h3>';
+  activeBooks.forEach(b => {
+    const row = document.createElement('div');
+    row.className = 'book-row';
+    row.innerHTML = `<div><span class="book-title">${b.title}</span><span class="book-author">— ${b.author}</span></div><a href="${b.url}" target="_blank">Goodreads ↗</a>`;
+    bl.appendChild(row);
+  });
+}
+
+initGame();
 </script>
 </body>
 </html>
